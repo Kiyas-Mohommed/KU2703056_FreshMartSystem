@@ -12,7 +12,6 @@
     <Folder Include="Data\" />
     <Folder Include="Utilities\" />
     <Folder Include="Validators\" />
-    <Folder Include="Services\" />
   </ItemGroup>
 
 </Project>
