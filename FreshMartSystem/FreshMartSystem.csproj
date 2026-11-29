@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <Folder Include="Menus\" />
-    <Folder Include="Data\" />
   </ItemGroup>
 
 </Project>
