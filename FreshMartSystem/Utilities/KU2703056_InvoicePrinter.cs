@@ -8,15 +8,20 @@ namespace FreshMartSystem.Utilities;
 /// </summary>
 public static class KU2703056_InvoicePrinter
 {
+    // Border lines are as wide as the product table (72 characters).
+    private const int LineWidth = 72;
+    private static readonly string DoubleLine = new string('=', LineWidth);
+    private static readonly string SingleLine = new string('-', LineWidth);
+
     public static void Print(KU2703056_Invoice invoice)
     {
         KU2703056_Order order = invoice.Order;
         KU2703056_Customer customer = order.Customer;
 
         Console.WriteLine();
-        Console.WriteLine("==================================================================");
-        Console.WriteLine("                     FRESHMART INVOICE");
-        Console.WriteLine("==================================================================");
+        Console.WriteLine(DoubleLine);
+        Console.WriteLine("                       FRESHMART INVOICE");
+        Console.WriteLine(DoubleLine);
         Console.WriteLine($"Invoice No   : {invoice.InvoiceNumber}");
         Console.WriteLine($"Order No     : {order.OrderId}");
         Console.WriteLine($"Order Date   : {order.OrderDate:yyyy-MM-dd HH:mm}");
@@ -34,9 +39,9 @@ public static class KU2703056_InvoicePrinter
         Console.WriteLine();
 
         Console.WriteLine("PRODUCT DETAILS");
-        Console.WriteLine("------------------------------------------------------------------");
+        Console.WriteLine(SingleLine);
         Console.WriteLine($"{"ID",-6}{"Name",-18}{"Category",-21}{"Unit Price",11}{"Qty",5}{"Total",11}");
-        Console.WriteLine("------------------------------------------------------------------");
+        Console.WriteLine(SingleLine);
 
         foreach (KU2703056_OrderItem item in order.Items)
         {
@@ -44,13 +49,13 @@ public static class KU2703056_InvoicePrinter
                               $"{item.UnitPrice,11:N2}{item.Quantity,5}{item.LineTotal,11:N2}");
         }
 
-        Console.WriteLine("------------------------------------------------------------------");
-        Console.WriteLine($"{"Product Total",-51}LKR {invoice.ProductTotal,11:N2}");
-        Console.WriteLine($"{"Discount",-51}LKR {-invoice.DiscountAmount,11:N2}");
-        Console.WriteLine($"{"Delivery Fee",-51}LKR {invoice.DeliveryFee,11:N2}");
-        Console.WriteLine($"{"Tax",-51}LKR {invoice.TaxAmount,11:N2}");
-        Console.WriteLine("------------------------------------------------------------------");
-        Console.WriteLine($"{"FINAL PAYABLE AMOUNT",-51}LKR {invoice.FinalPayable,11:N2}");
-        Console.WriteLine("==================================================================");
+        Console.WriteLine(SingleLine);
+        Console.WriteLine($"{"Product Total",-57}LKR {invoice.ProductTotal,11:N2}");
+        Console.WriteLine($"{"Discount",-57}LKR {-invoice.DiscountAmount,11:N2}");
+        Console.WriteLine($"{"Delivery Fee",-57}LKR {invoice.DeliveryFee,11:N2}");
+        Console.WriteLine($"{"Tax",-57}LKR {invoice.TaxAmount,11:N2}");
+        Console.WriteLine(SingleLine);
+        Console.WriteLine($"{"FINAL PAYABLE AMOUNT",-57}LKR {invoice.FinalPayable,11:N2}");
+        Console.WriteLine(DoubleLine);
     }
 }
