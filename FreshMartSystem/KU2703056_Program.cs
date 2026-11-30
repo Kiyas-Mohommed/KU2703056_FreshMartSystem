@@ -29,5 +29,6 @@ public class KU2703056_Program
         new KU2703056_MainMenu(productService, customerService, orderService).Run();
 
         KU2703056_ConsoleHelper.PrintInfo("Thank you for using FreshMart. Goodbye!");
+        KU2703056_ConsoleHelper.PauseForKey();
     }
 }
